@@ -3,39 +3,48 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#000000"
-    android:gravity="center_horizontal">
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#FAFAFA">
 
-    <VideoView
-        android:id="@+id/videoView"
-        android:layout_width="match_parent"
-        android:layout_height="300dp"
-        android:layout_marginTop="50dp" />
+    <TextView
+        android:id="@+id/tvTrainingTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="載入中..."
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#333333"
+        android:layout_marginBottom="40dp"/>
 
     <TextView
         android:id="@+id/tvTimer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="00:30"
-        android:textSize="60sp"
-        android:textColor="#FFFFFF"
+        android:text="00:00"
+        android:textSize="80sp"
         android:textStyle="bold"
-        android:layout_marginTop="40dp"/>
+        android:textColor="#FF5722"
+        android:fontFamily="monospace"
+        android:layout_marginBottom="24dp"/>
 
     <TextView
+        android:id="@+id/tvFeedback"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="堅持下去！"
-        android:textColor="#AAAAAA"
-        android:textSize="20sp"
-        android:layout_marginBottom="50dp"/>
+        android:text="準備開始..."
+        android:textSize="18sp"
+        android:textColor="#666666"
+        android:layout_marginBottom="60dp"/>
 
     <Button
-        android:id="@+id/btnFinish"
+        android:id="@+id/btnControl"
         android:layout_width="200dp"
         android:layout_height="60dp"
-        android:text="結束訓練"
-        android:backgroundTint="#FF4444"
-        android:textSize="18sp"/>
+        android:text="暫停"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:backgroundTint="#2196F3"
+        android:textColor="#FFFFFF"/>
 
 </LinearLayout>

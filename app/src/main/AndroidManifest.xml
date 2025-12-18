@@ -11,6 +11,36 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.JustFitnessPlus">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".StudentHomeActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PartSelectionActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CourseListActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".TrainingActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".BookingActivity"
+            android:exported="false" />
+
         <activity
             android:name=".WeeklyReportActivity"
             android:exported="false" />
@@ -32,21 +62,7 @@
         <activity
             android:name=".CoachHomeActivity"
             android:exported="false" />
-        <activity
-            android:name=".TrainingActivity"
-            android:exported="false" />
-        <activity
-            android:name=".StudentHomeActivity"
-            android:exported="false" />
-        <activity
-            android:name=".MainActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
     </application>
 
 </manifest>
