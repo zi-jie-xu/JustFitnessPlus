@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center"
+    android:gravity="center_horizontal"
     android:padding="24dp"
     android:background="#FAFAFA">
 
@@ -11,11 +12,38 @@
         android:id="@+id/tvTrainingTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="載入中..."
-        android:textSize="28sp"
+        android:text="載入課程中..."
+        android:textSize="24sp"
         android:textStyle="bold"
         android:textColor="#333333"
-        android:layout_marginBottom="40dp"/>
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="24dp"/>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="280dp"
+        android:layout_height="200dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="4dp"
+        android:layout_marginBottom="32dp">
+
+        <ImageView
+            android:id="@+id/imgAction"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@android:drawable/ic_menu_gallery"
+            android:scaleType="centerCrop"
+            android:background="#EEEEEE"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="點擊看影片"
+            android:background="#AA000000"
+            android:textColor="#FFFFFF"
+            android:padding="8dp"
+            android:textSize="12sp"
+            android:layout_gravity="bottom|end"/>
+    </androidx.cardview.widget.CardView>
 
     <TextView
         android:id="@+id/tvTimer"
@@ -26,7 +54,8 @@
         android:textStyle="bold"
         android:textColor="#FF5722"
         android:fontFamily="monospace"
-        android:layout_marginBottom="24dp"/>
+        android:includeFontPadding="false"
+        android:layout_marginBottom="16dp"/>
 
     <TextView
         android:id="@+id/tvFeedback"
@@ -34,17 +63,37 @@
         android:layout_height="wrap_content"
         android:text="準備開始..."
         android:textSize="18sp"
-        android:textColor="#666666"
-        android:layout_marginBottom="60dp"/>
-
-    <Button
-        android:id="@+id/btnControl"
-        android:layout_width="200dp"
-        android:layout_height="60dp"
-        android:text="暫停"
-        android:textSize="20sp"
         android:textStyle="bold"
-        android:backgroundTint="#2196F3"
-        android:textColor="#FFFFFF"/>
+        android:textColor="#666666"
+        android:layout_marginBottom="24dp"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <Button
+            android:id="@+id/btnControl"
+            android:layout_width="200dp"
+            android:layout_height="60dp"
+            android:text="暫 停"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#FF9800"
+            android:elevation="4dp"
+            android:layout_marginBottom="16dp"/>
+
+        <Button
+            android:id="@+id/btnExit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="結束訓練"
+            android:textSize="14sp"
+            android:textColor="#888888"
+            android:background="@android:color/transparent"
+            style="?android:attr/borderlessButtonStyle"/>
+    </LinearLayout>
 
 </LinearLayout>

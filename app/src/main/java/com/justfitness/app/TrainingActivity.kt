@@ -1,115 +1,174 @@
 package com.justfitness.app
 
+import android.app.AlertDialog
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.view.LayoutInflater
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback // 🔥 記得引入這個
 import androidx.appcompat.app.AppCompatActivity
 import java.util.Locale
 
 class TrainingActivity : AppCompatActivity() {
 
-    // 定義 UI 元件變數
+    // 定義 UI 元件
     private lateinit var tvCourseTitle: TextView
     private lateinit var tvTimer: TextView
     private lateinit var btnControl: Button
+    private lateinit var btnExit: Button // 🔥 新按鈕
     private lateinit var tvFeedback: TextView
+    private lateinit var imgAction: ImageView
 
-    // 計時器相關變數
+    // 計時器變數
     private var timer: CountDownTimer? = null
     private var isRunning = false
-    private var timeLeftInMillis: Long = 0 // 剩餘時間 (毫秒)
-    private var initialDurationInMillis: Long = 0 // 初始總時間 (用於計算進度)
-
-    // 目前正在進行的課程
+    private var timeLeftInMillis: Long = 0
+    private var initialDurationInMillis: Long = 0
     private var currentCourse: Course? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_training)
 
-        // 1. 綁定 UI 元件
+        // 1. 綁定 UI
         tvCourseTitle = findViewById(R.id.tvTrainingTitle)
         tvTimer = findViewById(R.id.tvTimer)
         btnControl = findViewById(R.id.btnControl)
+        btnExit = findViewById(R.id.btnExit) // 🔥 綁定新按鈕
         tvFeedback = findViewById(R.id.tvFeedback)
+        imgAction = findViewById(R.id.imgAction)
 
-        // 2. 接收上一頁傳來的 CourseId
-        val courseId = intent.getStringExtra("COURSE_ID")
+        // 2. 處理返回鍵邏輯 (修復報錯的新寫法)
+        // 這是 Android 官方推薦的新方法，完全取代舊的 onBackPressed
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (isRunning) {
+                    showExitDialog() // 如果正在計時，跳出嘲諷視窗
+                } else {
+                    finish() // 如果已經暫停或結束，直接離開
+                }
+            }
+        })
 
-        // 3. 根據 ID 去 MockDB 找課程資料
-        // (這裡用了一個簡單的尋找方法，實際資料庫會用 SQL query)
-        currentCourse = MockDB.allCourses.find { it.courseId == courseId }
-
-        // 4. 初始化畫面
-        if (currentCourse != null) {
-            // 有找到課程：設定標題與時間
-            tvCourseTitle.text = currentCourse!!.title
-            // 將分鐘轉為毫秒 (例如 10分鐘 = 600000毫秒)
-            initialDurationInMillis = currentCourse!!.durationMin * 60 * 1000L
-            timeLeftInMillis = initialDurationInMillis
-            updateCountDownText() // 更新畫面時間顯示
-
-            // 自動開始計時
-            startTimer()
-
-        } else {
-            // 沒找到課程 (防呆機制)
-            Toast.makeText(this, "找不到課程資料", Toast.LENGTH_SHORT).show()
-            finish() // 關閉頁面
+        // 3. 🔥 設定「結束訓練」按鈕功能 (跟按返回鍵一樣)
+        btnExit.setOnClickListener {
+            showExitDialog()
         }
 
-        // 5. 設定按鈕點擊事件 (暫停/繼續)
-        btnControl.setOnClickListener {
-            if (isRunning) {
-                pauseTimer()
-            } else {
-                startTimer()
+        // 4. 接收 CourseId 與初始化資料
+        val courseId = intent.getStringExtra("COURSE_ID")
+        currentCourse = MockDB.allCourses.find { it.courseId == courseId }
+
+        if (currentCourse != null) {
+            tvCourseTitle.text = currentCourse!!.title
+
+            initialDurationInMillis = currentCourse!!.durationMin * 60 * 1000L
+            timeLeftInMillis = initialDurationInMillis
+            updateCountDownText()
+
+            // 這裡可以依據 ID 換圖，目前先用預設圖
+            imgAction.setImageResource(android.R.drawable.ic_menu_gallery)
+
+            // 影片功能
+            imgAction.setOnClickListener {
+                val videoId = currentCourse!!.videoUrl
+                playYoutubeVideo(videoId)
             }
+
+            Toast.makeText(this, "💡 點擊上方圖片可觀看教學影片", Toast.LENGTH_LONG).show()
+            startTimer()
+        } else {
+            Toast.makeText(this, "找不到課程資料", Toast.LENGTH_SHORT).show()
+            finish()
+        }
+
+        // 暫停/繼續按鈕
+        btnControl.setOnClickListener {
+            if (isRunning) pauseTimer() else startTimer()
         }
     }
 
-    // --- 計時器邏輯 ---
+    private fun playYoutubeVideo(videoId: String) {
+        try {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("vnd.youtube:$videoId"))
+            startActivity(intent)
+        } catch (e: Exception) {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("http://www.youtube.com/watch?v=$videoId"))
+            startActivity(intent)
+        }
+        pauseTimer()
+    }
 
+    // --- 嘲諷視窗邏輯 ---
+    private fun showExitDialog() {
+        // 暫停計時
+        pauseTimer()
+
+        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_exit_confirm, null)
+        val dialog = AlertDialog.Builder(this)
+            .setView(dialogView)
+            .setCancelable(false)
+            .create()
+
+        val btnContinue = dialogView.findViewById<Button>(R.id.btnContinue)
+        val btnGiveUp = dialogView.findViewById<Button>(R.id.btnGiveUp)
+
+        // 閉嘴，繼續練
+        btnContinue.setOnClickListener {
+            dialog.dismiss()
+            startTimer()
+            Toast.makeText(this, "很好！別讓脂肪得逞！🔥", Toast.LENGTH_SHORT).show()
+        }
+
+        // 對，我就爛
+        btnGiveUp.setOnClickListener {
+            dialog.dismiss()
+            finish()
+            Toast.makeText(this, "太可惜了... 你的脂肪勝利了 🏳️", Toast.LENGTH_LONG).show()
+        }
+
+        dialog.show()
+    }
+
+    // --- 計時器邏輯 ---
     private fun startTimer() {
-        // 建立一個新的倒數計時器 (總時間, 每隔多久跳一次)
+        if (isRunning) return
+
         timer = object : CountDownTimer(timeLeftInMillis, 1000) {
-            // 每一秒觸發一次
             override fun onTick(millisUntilFinished: Long) {
                 timeLeftInMillis = millisUntilFinished
                 updateCountDownText()
-                // 這裡未來可以加入語音回饋 (TTS)
-                if (timeLeftInMillis < 5000 && timeLeftInMillis > 1000) {
-                    tvFeedback.text = "加油！最後倒數！"
-                }
+                updateMotivationalText()
             }
 
-            // 倒數結束時觸發
             override fun onFinish() {
                 isRunning = false
                 btnControl.text = "完成訓練"
+                btnExit.text = "返回首頁" // 訓練完成後，結束按鈕變成返回首頁
                 tvTimer.text = "00:00"
                 tvFeedback.text = "恭喜完成！🎉"
-
-                // TODO: 這裡未來要寫入 TrainingLogs (訓練紀錄資料庫)
                 Toast.makeText(this@TrainingActivity, "訓練紀錄已儲存！", Toast.LENGTH_LONG).show()
+
+                // 訓練完成後，點結束按鈕直接離開，不跳嘲諷
+                btnExit.setOnClickListener { finish() }
             }
         }.start()
 
         isRunning = true
         btnControl.text = "暫停"
-        tvFeedback.text = "保持呼吸，專注核心感受..."
     }
 
     private fun pauseTimer() {
-        timer?.cancel() // 取消計時器
+        timer?.cancel()
         isRunning = false
         btnControl.text = "繼續"
-        tvFeedback.text = "已暫停"
     }
 
-    // 將毫秒轉為 "MM:SS" 格式的文字並顯示
     private fun updateCountDownText() {
         val minutes = (timeLeftInMillis / 1000) / 60
         val seconds = (timeLeftInMillis / 1000) % 60
@@ -117,7 +176,16 @@ class TrainingActivity : AppCompatActivity() {
         tvTimer.text = timeFormatted
     }
 
-    // 頁面銷毀時，記得停止計時器，避免記憶體洩漏
+    private fun updateMotivationalText() {
+        val progress = timeLeftInMillis.toFloat() / initialDurationInMillis.toFloat()
+        tvFeedback.text = when {
+            timeLeftInMillis < 10000 -> "🔥 最後衝刺！撐住啊！"
+            progress < 0.3 -> "💦 汗水是脂肪的眼淚！堅持！"
+            progress < 0.5 -> "💪 已經過半了！你很棒！"
+            else -> "保持呼吸，專注核心感受..."
+        }
+    }
+
     override fun onDestroy() {
         super.onDestroy()
         timer?.cancel()

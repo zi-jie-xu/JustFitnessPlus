@@ -1,23 +1,24 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Base.Theme.JustFitnessPlus" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.JustFitnessPlus" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_orange</item>
+        <item name="colorPrimaryVariant">@color/brand_orange_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:statusBarColor">@color/brand_orange_dark</item>
+    </style>
+
+    <style name="CalenderTheme" parent="Theme.MaterialComponents.Light">
+        <item name="colorAccent">@color/brand_orange</item>
         <item name="colorPrimary">@color/brand_orange</item>
     </style>
 
-    <style name="Theme.JustFitnessPlus" parent="Base.Theme.JustFitnessPlus" />
-
-    <style name="CalenderTheme" parent="Theme.AppCompat.Light">
-        <item name="colorAccent">#FF9800</item>
-        <item name="colorPrimary">#FF9800</item>
-    </style>
-
-    <style name="CalenderDateText" parent="android:TextAppearance.DeviceDefault.Small">
+    <style name="CalenderDateText">
         <item name="android:textSize">14sp</item>
         <item name="android:textColor">#333333</item>
     </style>
 
-    <style name="CalenderWeekText" parent="android:TextAppearance.DeviceDefault.Small">
+    <style name="CalenderWeekText">
+        <item name="android:textSize">12sp</item>
         <item name="android:textColor">#888888</item>
         <item name="android:textStyle">bold</item>
     </style>
 </resources>
-

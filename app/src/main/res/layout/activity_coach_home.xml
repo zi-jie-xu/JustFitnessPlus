@@ -25,6 +25,15 @@
         android:backgroundTint="#3F51B5"/>
 
     <Button
+        android:id="@+id/btnBookingRequests"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:text="🔔 預約審核 (Pending)"
+        android:textSize="18sp"
+        android:layout_marginBottom="20dp"
+        android:backgroundTint="#FF9800"/>
+
+    <Button
         android:id="@+id/btnSchedule"
         android:layout_width="match_parent"
         android:layout_height="80dp"

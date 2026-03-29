@@ -59,3 +59,19 @@ data class Course(
     val durationMin: Int,      // DB: DurationMin
     val calories: Int          // DB: Calories
 ) : Serializable
+
+// ... (上面是原本的 User, StudentProfile, Course，保持不動)
+
+// 4. 預約單 (對應 Bookings 表) - 這是 O2O 互動的關鍵
+data class Booking(
+    val id: String,          // 預約單唯一編號 (例如: B-1234，用來找特定的單子)
+    val studentId: String,   // 學生 ID (關聯 User 表，知道是誰預約的)
+    val studentName: String, // 學生姓名 (直接存名字，教練列表顯示比較快，不用再查 User 表)
+    val date: String,        // 預約日期 (格式: 2025/06/01)
+    val time: String,        // 預約時段 (格式: 10:00 - 11:00)
+    val note: String,        // 學生填寫的備註 (例如: 想練胸肌)
+
+    // 🔥 重要：這裡用 var (變數)，因為狀態會被教練修改
+    // 預設值為 "Pending" (待審核)
+    var status: String = "Pending"
+) : Serializable

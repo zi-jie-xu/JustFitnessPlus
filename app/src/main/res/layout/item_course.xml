@@ -32,16 +32,16 @@
             android:layout_marginStart="16dp">
 
             <TextView
-                android:id="@+id/tvCourseTitle"
+                android:id="@+id/tvTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="居家腹肌初階"
+                android:text="課程標題"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="#333333"/>
 
             <TextView
-                android:id="@+id/tvCourseInfo"
+                android:id="@+id/tvDesc"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="10 分鐘 • 80 kcal"
@@ -63,33 +63,17 @@
                 android:visibility="gone"/>
         </LinearLayout>
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/tvDifficulty"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="end">
-
-            <TextView
-                android:id="@+id/tvDifficulty"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Easy"
-                android:textSize="12sp"
-                android:textColor="#4CAF50"
-                android:textStyle="bold"
-                android:background="#E8F5E9"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="4dp"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="GO >"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:textColor="#FF9800"
-                android:layout_marginTop="12dp"/>
-        </LinearLayout>
+            android:text="Easy"
+            android:textSize="12sp"
+            android:textColor="#4CAF50"
+            android:textStyle="bold"
+            android:background="#E8F5E9"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp"/>
 
     </LinearLayout>
 </androidx.cardview.widget.CardView>

@@ -52,5 +52,40 @@ class BookingActivity : AppCompatActivity() {
             // 預約完成，關閉頁面回首頁
             finish()
         }
+        // ... (前面的程式碼)
+
+        btnConfirm.setOnClickListener {
+            val time = spinnerTime.selectedItem.toString()
+            val note = etNote.text.toString()
+
+            // 1. 防呆檢查：如果 MockDB 裡沒有登入者，就不能預約 (避免程式崩潰)
+            val currentUser = MockDB.currentUser
+            if (currentUser == null) {
+                Toast.makeText(this, "請先登入！", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            // 2. 產生 ID：這裡用 UUID 隨機產生一個不重複的編號，取前 8 碼即可
+            // 例如：B-a1b2c3d4
+            val bookingId = "B-" + java.util.UUID.randomUUID().toString().substring(0, 8)
+
+            // 3. 建立預約單物件 (把資料包裝起來)
+            val newBooking = Booking(
+                id = bookingId,
+                studentId = currentUser.userId,     // 抓目前登入者的 ID
+                studentName = currentUser.name,     // 抓目前登入者的名字
+                date = selectedDate.ifEmpty { "2025/01/01" }, // 如果沒選日期，給個預設值防止錯誤
+                time = time,
+                note = note,
+                status = "Pending" // 剛建立時，狀態一定是「待審核」
+            )
+
+            // 4. 🔥 關鍵動作：把這張單子丟進 MockDB 的倉庫裡
+            MockDB.bookings.add(newBooking)
+
+            // 5. 顯示成功訊息並關閉頁面
+            Toast.makeText(this, "預約已送出！等待教練審核", Toast.LENGTH_LONG).show()
+            finish()
+        }
     }
 }

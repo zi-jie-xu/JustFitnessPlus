@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -21,47 +23,21 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".StudentHomeActivity"
-            android:exported="false" />
+        <activity android:name=".StudentHomeActivity" android:exported="false" />
+        <activity android:name=".PartSelectionActivity" android:exported="false" />
+        <activity android:name=".CourseListActivity" android:exported="false" />
+        <activity android:name=".TrainingActivity" android:exported="false" />
+        <activity android:name=".BookingActivity" android:exported="false" />
+        <activity android:name=".WeeklyReportActivity" android:exported="false" />
+        <activity android:name=".CoachSetupActivity" android:exported="false" />
+        <activity android:name=".SetupProfileActivity" android:exported="false" />
+        <activity android:name=".PlanActivity" android:exported="false" />
+        <activity android:name=".StudentDetailActivity" android:exported="false" />
+        <activity android:name=".StudentListActivity" android:exported="false" />
+        <activity android:name=".CoachHomeActivity" android:exported="false" />
 
-        <activity
-            android:name=".PartSelectionActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".CourseListActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".TrainingActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".BookingActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".WeeklyReportActivity"
-            android:exported="false" />
-        <activity
-            android:name=".CoachSetupActivity"
-            android:exported="false" />
-        <activity
-            android:name=".SetupProfileActivity"
-            android:exported="false" />
-        <activity
-            android:name=".PlanActivity"
-            android:exported="false" />
-        <activity
-            android:name=".StudentDetailActivity"
-            android:exported="false" />
-        <activity
-            android:name=".StudentListActivity"
-            android:exported="false" />
-        <activity
-            android:name=".CoachHomeActivity"
-            android:exported="false" />
+        <activity android:name=".AiReportActivity" android:exported="false" />
+        <activity android:name=".RegisterActivity" android:exported="false" />
 
     </application>
 

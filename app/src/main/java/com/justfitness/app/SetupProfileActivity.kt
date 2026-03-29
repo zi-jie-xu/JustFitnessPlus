@@ -1,7 +1,5 @@
 package com.justfitness.app
 
-import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -20,12 +18,16 @@ class SetupProfileActivity : AppCompatActivity() {
         val etHip = findViewById<EditText>(R.id.etHip)
         val btnSave = findViewById<Button>(R.id.btnSave)
 
-        // 預設值
-        etHeight.setText("175")
-        etWeight.setText("70")
-        etWaist.setText("80")
-        etHip.setText("95")
+        // 🔥 1. 讀取 MockDB 目前的資料 (自動填入欄位)
+        val currentProfile = MockDB.currentProfile
+        if (currentProfile != null) {
+            etHeight.setText(currentProfile.height.toString())
+            etWeight.setText(currentProfile.weight.toString())
+            etWaist.setText(currentProfile.waist.toString())
+            etHip.setText(currentProfile.hip.toString())
+        }
 
+        // 2. 儲存按鈕
         btnSave.setOnClickListener {
             val h = etHeight.text.toString().toFloatOrNull() ?: 0f
             val w = etWeight.text.toString().toFloatOrNull() ?: 0f
@@ -37,32 +39,29 @@ class SetupProfileActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // 1. 建立 User (只存帳號與身分)
-            val newUser = User(
-                userId = "S112424",
-                name = "徐子捷",
-                role = 0,
-                memberLevel = 0, // 改成 0 是一般會員，改成 1 是 VIP
-                accountStatus = 1
-            )
+            // 🔥 3. 更新 MockDB 資料 (不建立新 User，只更新數值)
+            val user = MockDB.currentUser
+            if (user != null) {
+                // 建立新的 Profile 物件 (因為 Kotlin data class 是不可變的，所以要用 copy 或 new)
+                val updatedProfile = StudentProfile(
+                    userId = user.userId,
+                    height = h,
+                    weight = w,
+                    waist = waist,
+                    hip = hip,
+                    goal = "健康"
+                )
 
-            // 2. 建立 Profile (存體態數據)
-            val newProfile = StudentProfile(
-                userId = newUser.userId,
-                height = h,
-                weight = w,
-                waist = waist,
-                hip = hip
-            )
+                // 存回去
+                MockDB.currentProfile = updatedProfile
 
-            // 3. 存入 MockDB
-            MockDB.currentUser = newUser
-            MockDB.currentProfile = newProfile
+                Toast.makeText(this, "資料更新成功！AI 將重新計算課表", Toast.LENGTH_LONG).show()
 
-            // 4. 顯示成功並跳轉
-            Toast.makeText(this, "設定完成！", Toast.LENGTH_SHORT).show()
-            startActivity(Intent(this, StudentHomeActivity::class.java))
-            finish()
+                // 關閉頁面，回到首頁 (首頁的 onResume 會自動刷新建議)
+                finish()
+            } else {
+                Toast.makeText(this, "錯誤：找不到使用者", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 }
